@@ -258,11 +258,6 @@
   gap: 8px;
 }
 
-/* The app name is already in the menu bar. */
-[data-platform="macos"] .brand-row {
-  display: none;
-}
-
 [data-platform="macos"] .search-box input {
   height: 28px;
   border-radius: 6px;

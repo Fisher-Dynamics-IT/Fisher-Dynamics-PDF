@@ -12,11 +12,11 @@ use std::time::Duration;
 #[cfg(not(target_os = "android"))]
 use tauri::Emitter;
 
-const REPO_RELEASES_LATEST: &str = "https://github.com/TargetZero1/paperbat/releases/latest";
+const REPO_RELEASES_LATEST: &str = "https://github.com/Fisher-Dynamics-IT/paperbat/releases/latest";
 #[cfg(not(target_os = "android"))]
-const REPO_DOWNLOAD_BASE: &str = "https://github.com/TargetZero1/paperbat/releases/download/";
+const REPO_DOWNLOAD_BASE: &str = "https://github.com/Fisher-Dynamics-IT/paperbat/releases/download/";
 #[cfg(not(target_os = "android"))]
-const REPO_API_TAG_BASE: &str = "https://api.github.com/repos/TargetZero1/paperbat/releases/tags/";
+const REPO_API_TAG_BASE: &str = "https://api.github.com/repos/Fisher-Dynamics-IT/paperbat/releases/tags/";
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct UpdateInfo {
@@ -113,15 +113,15 @@ fn windows_install_mode(exe: &Path) -> &'static str {
         if dir.join("uninstall.exe").is_file() {
             return "nsis";
         }
-        if dir.join("Uninstall Paperbat.lnk").is_file() {
+        if dir.join("Uninstall Fisher Dynamics PDF.lnk").is_file() {
             return "msi";
         }
     }
     let path = exe.to_string_lossy().to_ascii_lowercase();
     if path.contains("\\program files\\") {
         "msi"
-    } else if path.contains("\\appdata\\local\\paperbat\\")
-        || path.contains("\\appdata\\local\\programs\\paperbat\\")
+    } else if path.contains("\\appdata\\local\\fisher dynamics pdf\\")
+        || path.contains("\\appdata\\local\\programs\\fisher dynamics pdf\\")
     {
         "nsis"
     } else {
@@ -132,7 +132,7 @@ fn windows_install_mode(exe: &Path) -> &'static str {
 /// Documents to open again after an update, written just before the app closes.
 #[cfg(windows)]
 fn reopen_list_path() -> PathBuf {
-    std::env::temp_dir().join("paperbat-reopen.json")
+    std::env::temp_dir().join("fisher-dynamics-pdf-reopen.json")
 }
 
 /// Returns the documents that were open when an update closed the app, once.
@@ -188,7 +188,7 @@ fn safe_asset_name(name: &str) -> bool {
 
 #[cfg(not(target_os = "android"))]
 fn build_client() -> Result<reqwest::Client, String> {
-    let ua = format!("Paperbat/{}", env!("CARGO_PKG_VERSION"));
+    let ua = format!("FisherDynamicsPDF/{}", env!("CARGO_PKG_VERSION"));
     reqwest::Client::builder()
         .user_agent(ua)
         .connect_timeout(Duration::from_secs(10))
@@ -225,9 +225,9 @@ fn find_expected_sha256(sums_text: &str, asset_name: &str) -> Option<String> {
 #[cfg(not(target_os = "android"))]
 fn preferred_asset_for_mode(mode: &str, version: &str) -> Option<String> {
     match mode {
-        "nsis" => Some(format!("Paperbat_{version}_x64-setup.exe")),
-        "msi" => Some(format!("Paperbat_{version}_x64_en-US.msi")),
-        "portable" => Some("Paperbat-Portable.exe".to_string()),
+        "nsis" => Some(format!("FisherDynamicsPDF_{version}_x64-setup.exe")),
+        "msi" => Some(format!("FisherDynamicsPDF_{version}_x64_en-US.msi")),
+        "portable" => Some("FisherDynamicsPDF-Portable.exe".to_string()),
         _ => None,
     }
 }
@@ -262,18 +262,18 @@ pub async fn cmd_check_for_updates() -> Result<UpdateInfo, String> {
 
 fn validate_external_url(raw: &str) -> Result<String, String> {
     let parsed = url::Url::parse(raw.trim()).map_err(|_| {
-        "External links are restricted to TargetZero1/paperbat on GitHub.".to_string()
+        "External links are restricted to Fisher-Dynamics-IT/paperbat on GitHub.".to_string()
     })?;
     if parsed.scheme() != "https"
         || parsed.host_str() != Some("github.com")
         || !parsed.username().is_empty()
         || parsed.password().is_some()
         || parsed.port().is_some()
-        || !(parsed.path() == "/TargetZero1/paperbat"
-            || parsed.path().starts_with("/TargetZero1/paperbat/"))
+        || !(parsed.path() == "/Fisher-Dynamics-IT/paperbat"
+            || parsed.path().starts_with("/Fisher-Dynamics-IT/paperbat/"))
     {
         return Err(
-            "External links are restricted to TargetZero1/paperbat on GitHub.".to_string(),
+            "External links are restricted to Fisher-Dynamics-IT/paperbat on GitHub.".to_string(),
         );
     }
     Ok(parsed.into())
@@ -401,7 +401,7 @@ pub async fn cmd_download_and_install_update(
         return Err("Invalid update asset name.".to_string());
     }
     if !asset_url.starts_with(REPO_DOWNLOAD_BASE) {
-        return Err("Update URL is not from TargetZero1/paperbat releases.".to_string());
+        return Err("Update URL is not from Fisher-Dynamics-IT/paperbat releases.".to_string());
     }
 
     let tag = format!("v{}", version.trim_start_matches(['v', 'V']));
@@ -526,7 +526,7 @@ fn apply_windows_update(
     asset_name: &str,
 ) -> Result<String, String> {
     if detect_install_mode() == "portable"
-        && asset_name.eq_ignore_ascii_case("Paperbat-Portable.exe")
+        && asset_name.eq_ignore_ascii_case("FisherDynamicsPDF-Portable.exe")
     {
         let cur_exe = std::env::current_exe().map_err(|e| e.to_string())?;
         let old_exe = PathBuf::from(format!("{}.old", cur_exe.display()));
@@ -602,17 +602,17 @@ mod tests {
     fn detects_install_kind_from_files_next_to_the_app() {
         let dir = std::env::temp_dir().join(format!("paperbat-mode-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
-        let exe = dir.join("paperbat-desktop.exe");
+        let exe = dir.join("fisher-dynamics-pdf.exe");
         assert_eq!(windows_install_mode(&exe), "portable");
 
-        let msi_marker = dir.join("Uninstall Paperbat.lnk");
+        let msi_marker = dir.join("Uninstall Fisher Dynamics PDF.lnk");
         std::fs::write(&msi_marker, b"").unwrap();
         assert_eq!(windows_install_mode(&exe), "msi");
 
         std::fs::write(dir.join("uninstall.exe"), b"").unwrap();
         assert_eq!(windows_install_mode(&exe), "nsis");
         assert_eq!(
-            windows_install_mode(&dir.join("Paperbat-Portable.exe")),
+            windows_install_mode(&dir.join("FisherDynamicsPDF-Portable.exe")),
             "portable"
         );
         std::fs::remove_dir_all(&dir).unwrap();
@@ -621,9 +621,9 @@ mod tests {
     #[test]
     fn each_install_kind_downloads_its_own_package() {
         let asset = |mode| preferred_asset_for_mode(mode, "1.2.0");
-        assert_eq!(asset("nsis").unwrap(), "Paperbat_1.2.0_x64-setup.exe");
-        assert_eq!(asset("msi").unwrap(), "Paperbat_1.2.0_x64_en-US.msi");
-        assert_eq!(asset("portable").unwrap(), "Paperbat-Portable.exe");
+        assert_eq!(asset("nsis").unwrap(), "FisherDynamicsPDF_1.2.0_x64-setup.exe");
+        assert_eq!(asset("msi").unwrap(), "FisherDynamicsPDF_1.2.0_x64_en-US.msi");
+        assert_eq!(asset("portable").unwrap(), "FisherDynamicsPDF-Portable.exe");
     }
 
     #[cfg(windows)]
@@ -650,19 +650,19 @@ mod tests {
 
     #[test]
     fn picks_the_disk_image_for_this_processor() {
-        let assets = ["Paperbat_1.2.0_aarch64.dmg", "Paperbat_1.2.0_x64.dmg"];
+        let assets = ["FisherDynamicsPDF_1.2.0_aarch64.dmg", "FisherDynamicsPDF_1.2.0_x64.dmg"];
         let pick = |arch| assets.iter().find(|a| dmg_matches_arch(a, arch)).copied();
         assert_eq!(pick("aarch64"), Some(assets[0]));
         assert_eq!(pick("x86_64"), Some(assets[1]));
-        assert!(!dmg_matches_arch("Paperbat-Portable.exe", "x86_64"));
+        assert!(!dmg_matches_arch("FisherDynamicsPDF-Portable.exe", "x86_64"));
     }
 
     #[test]
     fn validate_external_url_allows_only_paperbat_github_https() {
         for allowed in [
-            "https://github.com/TargetZero1/paperbat",
-            "  https://github.com/TargetZero1/paperbat/releases/latest  ",
-            "https://github.com/TargetZero1/paperbat/issues/15",
+            "https://github.com/Fisher-Dynamics-IT/paperbat",
+            "  https://github.com/Fisher-Dynamics-IT/paperbat/releases/latest  ",
+            "https://github.com/Fisher-Dynamics-IT/paperbat/issues/15",
         ] {
             assert!(
                 validate_external_url(allowed).is_ok(),
@@ -670,13 +670,13 @@ mod tests {
             );
         }
         for rejected in [
-            "http://github.com/TargetZero1/paperbat",
-            "https://github.com/TargetZero1/paperbat.evil.com",
-            "https://github.com/TargetZero1/paperbat@evil.com",
-            "https://user@github.com/TargetZero1/paperbat",
-            "https://github.com:8443/TargetZero1/paperbat",
-            "https://github.com/TargetZero1/paperbat/../other/repo",
-            "https://evil.com/TargetZero1/paperbat",
+            "http://github.com/Fisher-Dynamics-IT/paperbat",
+            "https://github.com/Fisher-Dynamics-IT/paperbat.evil.com",
+            "https://github.com/Fisher-Dynamics-IT/paperbat@evil.com",
+            "https://user@github.com/Fisher-Dynamics-IT/paperbat",
+            "https://github.com:8443/Fisher-Dynamics-IT/paperbat",
+            "https://github.com/Fisher-Dynamics-IT/paperbat/../other/repo",
+            "https://evil.com/Fisher-Dynamics-IT/paperbat",
             "javascript:alert(1)",
         ] {
             assert!(

@@ -292,8 +292,8 @@ struct MenuShortcut {
 /// Native window title per language.
 pub fn window_title(lang: MenuLang) -> String {
     match lang {
-        MenuLang::En => "Paperbat — Free Offline PDF Studio".to_string(),
-        MenuLang::Ru => "Paperbat — Офлайн PDF-студия".to_string(),
+        MenuLang::En => "Fisher Dynamics PDF".to_string(),
+        MenuLang::Ru => "Fisher Dynamics PDF".to_string(),
     }
 }
 
@@ -355,7 +355,7 @@ pub fn install_menu_lang(app: &AppHandle, lang: MenuLang) -> tauri::Result<()> {
     };
     let separator = || PredefinedMenuItem::separator(app);
     let about = AboutMetadata {
-        name: Some("Paperbat".into()),
+        name: Some("Fisher Dynamics PDF".into()),
         version: Some(env!("CARGO_PKG_VERSION").into()),
         ..Default::default()
     };
@@ -369,14 +369,14 @@ pub fn install_menu_lang(app: &AppHandle, lang: MenuLang) -> tauri::Result<()> {
     let quit = MenuItem::with_id(
         app,
         QUIT_ID,
-        lang.pick("Quit Paperbat", "Завершить Paperbat"),
+        lang.pick("Quit Fisher Dynamics PDF", "Завершить Fisher Dynamics PDF"),
         true,
         Some("Cmd+Q"),
     )?;
 
     let app_menu = Submenu::with_items(
         app,
-        "Paperbat",
+        "Fisher Dynamics PDF",
         true,
         &[
             &PredefinedMenuItem::about(app, None, Some(about))?,
@@ -512,7 +512,7 @@ mod tests {
         assert_eq!(MenuLang::from_code("RU_by"), MenuLang::Ru);
         assert_eq!(MenuLang::from_code("en"), MenuLang::En);
         assert_eq!(MenuLang::from_code("ar"), MenuLang::En);
-        assert!(window_title(MenuLang::Ru).contains("Офлайн PDF-студия"));
-        assert!(window_title(MenuLang::En).contains("Free Offline PDF Studio"));
+        assert!(window_title(MenuLang::Ru).contains("Fisher Dynamics PDF"));
+        assert!(window_title(MenuLang::En).contains("Fisher Dynamics PDF"));
     }
 }

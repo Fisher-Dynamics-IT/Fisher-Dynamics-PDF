@@ -131,7 +131,7 @@ pub fn SettingsModal(
                                         <div>
                                             <strong>{move || i18n.t("settings.close_to_tray", "Close to system tray")}</strong>
                                             <span class="settings-hint">
-                                                {move || i18n.t("settings.close_to_tray_hint", "Hide the window to the tray when clicking X on Windows instead of quitting Paperbat.")}
+                                                {move || i18n.t("settings.close_to_tray_hint", "Hide the window to the tray when clicking X on Windows instead of quitting Fisher Dynamics PDF.")}
                                             </span>
                                         </div>
                                     </label>
@@ -388,7 +388,7 @@ pub fn SettingsModal(
                                         <div>
                                             <strong>{move || i18n.t("updates.auto_opt_in", "Check GitHub Releases on startup (off by default)")}</strong>
                                             <span class="settings-hint">
-                                                {move || i18n.t("settings.offline_note", "Paperbat works completely offline with no accounts, analytics, or background telemetry. Update checks only contact github.com/TargetZero1/paperbat when enabled.")}
+                                                {move || i18n.t("settings.offline_note", "Fisher Dynamics PDF works completely offline with no accounts, analytics, or background telemetry. Update checks only contact github.com/Fisher-Dynamics-IT/paperbat when enabled.")}
                                             </span>
                                         </div>
                                     </label>

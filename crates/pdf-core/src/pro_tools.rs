@@ -589,7 +589,7 @@ pub fn add_sticky_note(
         "Subtype" => "Text",
         "Rect" => vec![ax.min(bx).into(), ay.min(by).into(), ax.max(bx).into(), ay.max(by).into()],
         "Contents" => encode_pdf_text_string(comment),
-        "T" => encode_pdf_text_string(if author.trim().is_empty() { "Paperbat" } else { author }),
+        "T" => encode_pdf_text_string(if author.trim().is_empty() { "Fisher Dynamics PDF" } else { author }),
         "Name" => "Comment",
         "C" => vec![1.0.into(), 0.82.into(), 0.12.into()],
         "PBNoteId" => lopdf::text_string(&note_tag),
@@ -2492,7 +2492,7 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
                 (s.t("FACILITATOR"), "Maya Chen"),
                 (s.t("ATTENDEES"), s.t("Product, Eng, Design")),
                 (s.t("LOCATION"), s.t("Room 4B / Remote")),
-                (s.t("PROJECT"), "Paperbat v1.2"),
+                (s.t("PROJECT"), "Project name"),
             ];
             for (i, (lbl, val)) in meta.iter().enumerate() {
                 let cx = mx + (i as f32) * (cell_w + 6.0);
@@ -2822,7 +2822,7 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
                 mx + cw - 22.0,
                 84.0,
                 (0.90, 0.86, 1.0),
-                s.t("Edit every detail directly in Paperbat"),
+                s.t("Edit every detail directly in Fisher Dynamics PDF"),
             );
         }
 
@@ -3510,7 +3510,7 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
     );
     let info_id = doc.add_object(dictionary! {
         "Title" => lopdf::text_string(title),
-        "Creator" => Object::string_literal("Paperbat Template Studio"),
+        "Creator" => Object::string_literal("Fisher Dynamics PDF"),
     });
     let catalog_id = doc.add_object(dictionary! {
         "Type" => "Catalog",

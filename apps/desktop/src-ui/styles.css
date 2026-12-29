@@ -603,6 +603,21 @@ kbd,
   color: var(--text);
 }
 
+.brand-logo {
+  height: 32px;
+  width: auto;
+  display: block;
+}
+
+.brand-logo.on-light,
+[data-theme="light"] .brand-logo.on-dark {
+  display: none;
+}
+
+[data-theme="light"] .brand-logo.on-light {
+  display: block;
+}
+
 .brand-badge {
   width: 28px;
   height: 28px;

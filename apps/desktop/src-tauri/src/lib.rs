@@ -1493,7 +1493,7 @@ async fn cmd_check_default_pdf_app() -> bool {
                 && o.status.success()
             {
                 let stdout = String::from_utf8_lossy(&o.stdout).to_ascii_lowercase();
-                return stdout.contains("paperbat.pdf");
+                return stdout.contains("fisherdynamics.pdf");
             }
             false
         }
@@ -1506,7 +1506,7 @@ async fn cmd_check_default_pdf_app() -> bool {
                 && o.status.success()
             {
                 let stdout = String::from_utf8_lossy(&o.stdout).to_ascii_lowercase();
-                return stdout.contains("paperbat");
+                return stdout.contains("fisher dynamics pdf");
             }
             false
         }
@@ -1531,7 +1531,7 @@ async fn cmd_set_default_pdf_app() -> Result<String, String> {
             let exe_name = exe
                 .file_name()
                 .map(|n| n.to_string_lossy().to_string())
-                .unwrap_or_else(|| "paperbat-desktop.exe".to_string());
+                .unwrap_or_else(|| "fisher-dynamics-pdf.exe".to_string());
             let open_cmd = format!("\"{exe_s}\" \"%1\"");
             let icon_val = format!("{exe_s},0");
             let app_key = format!(r"HKCU\Software\Classes\Applications\{exe_name}");
@@ -1541,51 +1541,51 @@ async fn cmd_set_default_pdf_app() -> Result<String, String> {
 
             let entries: Vec<(&str, Option<&str>, &str)> = vec![
                 (
-                    r"HKCU\Software\Classes\Paperbat.PDF",
+                    r"HKCU\Software\Classes\FisherDynamics.PDF",
                     None,
-                    "Paperbat PDF Document",
+                    "Fisher Dynamics PDF Document",
                 ),
                 (
-                    r"HKCU\Software\Classes\Paperbat.PDF",
+                    r"HKCU\Software\Classes\FisherDynamics.PDF",
                     Some("FriendlyTypeName"),
-                    "Paperbat PDF Document",
+                    "Fisher Dynamics PDF Document",
                 ),
                 (
-                    r"HKCU\Software\Classes\Paperbat.PDF\DefaultIcon",
+                    r"HKCU\Software\Classes\FisherDynamics.PDF\DefaultIcon",
                     None,
                     &icon_val,
                 ),
                 (
-                    r"HKCU\Software\Classes\Paperbat.PDF\shell\open\command",
+                    r"HKCU\Software\Classes\FisherDynamics.PDF\shell\open\command",
                     None,
                     &open_cmd,
                 ),
                 (
                     r"HKCU\Software\Classes\.pdf\OpenWithProgids",
-                    Some("Paperbat.PDF"),
+                    Some("FisherDynamics.PDF"),
                     "",
                 ),
                 (&app_types_key, Some(".pdf"), ""),
                 (&app_cmd_key, None, &open_cmd),
                 (
-                    r"HKCU\Software\Paperbat\Capabilities",
+                    r"HKCU\Software\Fisher Dynamics PDF\Capabilities",
                     Some("ApplicationName"),
-                    "Paperbat",
+                    "Fisher Dynamics PDF",
                 ),
                 (
-                    r"HKCU\Software\Paperbat\Capabilities",
+                    r"HKCU\Software\Fisher Dynamics PDF\Capabilities",
                     Some("ApplicationDescription"),
                     "Free offline PDF viewer and editor",
                 ),
                 (
-                    r"HKCU\Software\Paperbat\Capabilities\FileAssociations",
+                    r"HKCU\Software\Fisher Dynamics PDF\Capabilities\FileAssociations",
                     Some(".pdf"),
-                    "Paperbat.PDF",
+                    "FisherDynamics.PDF",
                 ),
                 (
                     r"HKCU\Software\RegisteredApplications",
-                    Some("Paperbat"),
-                    r"Software\Paperbat\Capabilities",
+                    Some("Fisher Dynamics PDF"),
+                    r"Software\Fisher Dynamics PDF\Capabilities",
                 ),
             ];
             for (key, value_name, data) in entries {
@@ -1607,7 +1607,7 @@ async fn cmd_set_default_pdf_app() -> Result<String, String> {
                     "/C",
                     "start",
                     "",
-                    "ms-settings:defaultapps?registeredAppUser=Paperbat",
+                    "ms-settings:defaultapps?registeredAppUser=Fisher%20Dynamics%20PDF",
                 ])
                 .creation_flags(CREATE_NO_WINDOW)
                 .spawn();
@@ -1616,7 +1616,7 @@ async fn cmd_set_default_pdf_app() -> Result<String, String> {
         #[cfg(target_os = "linux")]
         {
             let status = std::process::Command::new("xdg-mime")
-                .args(["default", "dev.paperbat.pdf.desktop", "application/pdf"])
+                .args(["default", "Fisher Dynamics PDF.desktop", "application/pdf"])
                 .status()
                 .map_err(|e| e.to_string())?;
             if status.success() {
@@ -1785,7 +1785,7 @@ pub fn run() {
             #[cfg(not(target_os = "android"))]
             {
                 let show_item =
-                    MenuItem::with_id(app, "show", "Open Paperbat", true, None::<&str>)?;
+                    MenuItem::with_id(app, "show", "Open Fisher Dynamics PDF", true, None::<&str>)?;
                 let open_item =
                     MenuItem::with_id(app, "open_pdf", "Open PDF…", true, None::<&str>)?;
                 let combine_item =
@@ -1814,7 +1814,7 @@ pub fn run() {
                     None::<&str>,
                 )?;
                 let quit_item =
-                    MenuItem::with_id(app, "quit", "Quit Paperbat", true, None::<&str>)?;
+                    MenuItem::with_id(app, "quit", "Quit Fisher Dynamics PDF", true, None::<&str>)?;
                 let tray_menu = Menu::with_items(
                     app,
                     &[
@@ -1833,7 +1833,7 @@ pub fn run() {
                 let close_to_tray_toggle = close_to_tray_item.clone();
 
                 let mut tray_builder = TrayIconBuilder::new()
-                    .tooltip("Paperbat - Free Offline PDF Studio (Click to open)")
+                    .tooltip("Fisher Dynamics PDF (Click to open)")
                     .menu(&tray_menu)
                     .show_menu_on_left_click(false)
                     .on_menu_event(move |app, event| match event.id().as_ref() {
@@ -2034,7 +2034,7 @@ pub fn run() {
             printing::cmd_print_pdf,
         ])
         .build(tauri::generate_context!())
-        .expect("error while building Paperbat desktop application")
+        .expect("error while building Fisher Dynamics PDF desktop application")
         .run(|app, event| match event {
             tauri::RunEvent::Exit => cleanup_session_temp(),
             #[cfg(target_os = "macos")]

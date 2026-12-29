@@ -940,7 +940,7 @@ pub fn DocumentStudio(
         width: 0.22,
         height: 0.06,
     });
-    let (text_draft, set_text_draft) = signal("Reviewed by Paperbat".to_string());
+    let (text_draft, set_text_draft) = signal("Reviewed by Fisher Dynamics PDF".to_string());
     let (text_size, set_text_size) = signal::<f32>(11.0);
     let text_drag = StoredValue::new(None::<(i32, i32, f32, f32)>);
     let note_drag = StoredValue::new(None::<(i32, i32, f32, f32)>);
@@ -4044,7 +4044,7 @@ pub fn DocumentStudio(
                             tauri_api::add_sticky_note(
                                 &path,
                                 page,
-                                "Paperbat User",
+                                "Fisher Dynamics PDF User",
                                 &comment,
                                 npos.x,
                                 npos.y,

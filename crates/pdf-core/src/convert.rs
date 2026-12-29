@@ -533,7 +533,7 @@ pub fn docx_to_pdf(input: &Path, output: &Path) -> Result<u32> {
     };
     let info_id = doc.add_object(dictionary! {
         "Title" => title_obj,
-        "Creator" => Object::string_literal("Paperbat"),
+        "Creator" => Object::string_literal("Fisher Dynamics PDF"),
     });
     let catalog_id = doc.add_object(dictionary! {
         "Type" => "Catalog",

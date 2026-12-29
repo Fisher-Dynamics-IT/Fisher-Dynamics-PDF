@@ -144,7 +144,7 @@ pub(crate) static TEMPLATE_STRINGS: &[(&str, &str, &str, &str, &str)] = &[
     ("ESTIMATE", "التقدير", "برآورد", "خەمڵاندن", "TEXMÎN"),
     ("EXECUTIVE SUMMARY", "الملخص التنفيذي", "خلاصه اجرایی", "پوختەی جێبەجێکردن", "KURTEYA RÊVEBERIYÊ"),
     ("EXPERIENCE", "الخبرة", "تجربه", "ئەزموون", "TECRÛBE"),
-    ("Edit every detail directly in Paperbat", "حرّر كل تفصيل مباشرة في Paperbat", "هر جزئیات را مستقیم در Paperbat ویرایش کنید", "هەموو وردەکارییەک ڕاستەوخۆ لە Paperbat دەستکاری بکە", "Her hûrguliyê rasterast di Paperbat de sererast bike"),
+    ("Edit every detail directly in Fisher Dynamics PDF", "حرّر كل تفصيل مباشرة في Fisher Dynamics PDF", "هر جزئیات را مستقیم در Fisher Dynamics PDF ویرایش کنید", "هەموو وردەکارییەک ڕاستەوخۆ لە Fisher Dynamics PDF دەستکاری بکە", "Her hûrguliyê rasterast di Fisher Dynamics PDF de sererast bike"),
     ("Editor & Signing Rollout", "إطلاق المحرر والتوقيع", "راه‌اندازی ویرایشگر و امضا", "بڵاوکردنەوەی دەستکاریکەر و واژۆ", "Belavkirina Edîtor û Îmzekirinê"),
     ("Editor Alignment & Font Preservation", "محاذاة المحرر والحفاظ على الخط", "تراز ویرایشگر و حفظ فونت", "ڕێکخستنی دەستکاریکەر و پاراستنی فۆنت", "Rêkxistina Edîtor û Parastina Fontê"),
     ("Effective Date: December 24, 2026", "تاريخ النفاذ: 24 كانون الأول 2026", "تاریخ اجرا: 24 دسامبر 2026", "بەرواری کاراکردن: 24ی کانوونی یەکەمی 2026", "Dîroka derbasbûnê: 24ê Kanûna Pêşîn 2026"),
