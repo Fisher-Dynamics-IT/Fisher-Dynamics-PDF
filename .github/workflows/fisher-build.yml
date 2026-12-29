@@ -78,6 +78,8 @@ jobs:
       - uses: Swatinem/rust-cache@779680da715d629ac1d338a641029a2f4372abb5 # v2.8.2
       - name: Install Trunk and cargo-tauri
         run: |
+          mkdir -p "$HOME/.cargo/bin"
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
           curl -fsSL "https://github.com/trunk-rs/trunk/releases/download/v0.22.2/trunk-${{ matrix.target }}.tar.gz" | tar -xz -C "$HOME/.cargo/bin"
           curl -fsSL "https://github.com/tauri-apps/tauri/releases/download/tauri-cli-v2.13.0/cargo-tauri-${{ matrix.target }}.zip" -o /tmp/cargo-tauri.zip
           unzip -o /tmp/cargo-tauri.zip -d "$HOME/.cargo/bin"
