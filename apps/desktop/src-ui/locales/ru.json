@@ -395,7 +395,7 @@
   "settings.home_sections": "Разделы главной страницы",
   "settings.home_templates": "Шаблоны",
   "settings.home_tools": "Закрепленные / рекомендуемые инструменты",
-  "settings.offline_note": "Fisher Dynamics PDF работает полностью офлайн без аккаунтов, аналитики и телеметрии. Проверка обновлений обращается к github.com/Fisher-Dynamics-IT/paperbat только при включении.",
+  "settings.offline_note": "Fisher Dynamics PDF работает полностью офлайн без аккаунтов, аналитики и телеметрии. Проверка обновлений обращается к github.com/Fisher-Dynamics-IT/Fisher-Dynamics-PDF только при включении.",
   "settings.print_dpi": "Качество печати по умолчанию",
   "settings.print_margins": "Поля печати по умолчанию",
   "settings.recent_layout": "Вид недавних файлов",

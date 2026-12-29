@@ -388,7 +388,7 @@ pub fn SettingsModal(
                                         <div>
                                             <strong>{move || i18n.t("updates.auto_opt_in", "Check GitHub Releases on startup (off by default)")}</strong>
                                             <span class="settings-hint">
-                                                {move || i18n.t("settings.offline_note", "Fisher Dynamics PDF works completely offline with no accounts, analytics, or background telemetry. Update checks only contact github.com/Fisher-Dynamics-IT/paperbat when enabled.")}
+                                                {move || i18n.t("settings.offline_note", "Fisher Dynamics PDF works completely offline with no accounts, analytics, or background telemetry. Update checks only contact github.com/Fisher-Dynamics-IT/Fisher-Dynamics-PDF when enabled.")}
                                             </span>
                                         </div>
                                     </label>

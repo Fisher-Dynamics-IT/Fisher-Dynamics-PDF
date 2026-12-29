@@ -395,7 +395,7 @@
   "settings.home_sections": "Sekcje ekranu głównego",
   "settings.home_templates": "Szablony",
   "settings.home_tools": "Przypięte / sugerowane narzędzia",
-  "settings.offline_note": "Fisher Dynamics PDF działa w pełni offline bez kont, analityki i telemetrii. Sprawdzanie aktualizacji łączy się z github.com/Fisher-Dynamics-IT/paperbat tylko po włączeniu.",
+  "settings.offline_note": "Fisher Dynamics PDF działa w pełni offline bez kont, analityki i telemetrii. Sprawdzanie aktualizacji łączy się z github.com/Fisher-Dynamics-IT/Fisher-Dynamics-PDF tylko po włączeniu.",
   "settings.print_dpi": "Domyślna jakość druku",
   "settings.print_margins": "Domyślne marginesy druku",
   "settings.recent_layout": "Układ ostatnich plików",
